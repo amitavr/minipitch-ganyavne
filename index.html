@@ -41,17 +41,17 @@
       <section id="tab-players" class="tab-content is-active" role="tabpanel">
         <div class="card">
           <h2>מי משחק היום?</h2>
-          <p class="hint">כל שחקן הוא קבוצה — כולם נגד כולם, 1 על 1.</p>
+          <p class="hint">מצב <b>3v3</b> — בכל משחק 3 שחקנים נגד 3, וכל הצירופים האפשריים משחקים. השישה הקבועים כבר רשומים.</p>
 
           <form class="add-player-row" id="add-player-form" autocomplete="off">
-            <input type="text" id="new-player-name" placeholder="הוסיפו שחקן חדש..." maxlength="20" aria-label="שם שחקן חדש" />
+            <input type="text" id="new-player-name" placeholder="מישהו חדש מצטרף? תוסיפו שם..." maxlength="20" aria-label="שם שחקן חדש" />
             <button type="submit" class="btn btn-primary">+ הוסף</button>
           </form>
 
           <ul id="player-list" class="player-list" aria-label="רשימת שחקנים"></ul>
 
-          <button id="generate-matches-btn" class="btn btn-cta">
-            ⚡ צרו לוח משחקים
+          <button id="generate-matches-btn" class="btn btn-cta" type="button">
+            🔄 רעננו לוח משחקים
           </button>
           <p class="hint hint-center" id="player-count-hint"></p>
         </div>
@@ -115,7 +115,7 @@
           </li>
           <li>
             <span class="rule-num">2</span>
-            <span>⚽ <b>כולם נגד כולם.</b> מי שיש לו הכי הרבה ניצחונות בסוף — לוקח מגנום. מי שמפסיד — קונה.</span>
+            <span>⚽ <b>3 נגד 3, וכל ההרכבים.</b> כל משחק - חלוקה אחרת לקבוצות. בסוף, מי שיש לו הכי הרבה ניצחונות לוקח מגנום. מי שאחרון בטבלה — קונה.</span>
           </li>
           <li class="rule-spicy">
             <span class="rule-num">3</span>
