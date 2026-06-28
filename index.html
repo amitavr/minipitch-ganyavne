@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d3a1c" />
+  <meta name="description" content="מונדיאל המייקלי - טורניר מיני פיץ' בגן יבנה" />
+  <title>מונדיאל המייקלי ⚽ גן יבנה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚽%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="ball-decoration" aria-hidden="true">⚽</div>
+      <h1>מונדיאל ה<span class="highlight">מייקלי</span></h1>
+      <p class="subtitle">גן יבנה · מיני פיץ' · הזוכה לוקח <span class="magnum">🍦 מגנום</span></p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="ניווט">
+      <button class="tab is-active" data-tab="players" role="tab" aria-selected="true">
+        <span class="tab-icon" aria-hidden="true">👥</span>
+        <span>שחקנים</span>
+      </button>
+      <button class="tab" data-tab="schedule" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">⚽</span>
+        <span>משחקים</span>
+        <span class="badge" id="matches-progress" hidden></span>
+      </button>
+      <button class="tab" data-tab="standings" role="tab" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">🏆</span>
+        <span>טבלה</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- PLAYERS -->
+      <section id="tab-players" class="tab-content is-active" role="tabpanel">
+        <div class="card">
+          <h2>מי משחק היום?</h2>
+          <p class="hint">כל שחקן הוא קבוצה — כולם נגד כולם, 1 על 1.</p>
+
+          <form class="add-player-row" id="add-player-form" autocomplete="off">
+            <input type="text" id="new-player-name" placeholder="הוסיפו שחקן חדש..." maxlength="20" aria-label="שם שחקן חדש" />
+            <button type="submit" class="btn btn-primary">+ הוסף</button>
+          </form>
+
+          <ul id="player-list" class="player-list" aria-label="רשימת שחקנים"></ul>
+
+          <button id="generate-matches-btn" class="btn btn-cta">
+            ⚡ צרו לוח משחקים
+          </button>
+          <p class="hint hint-center" id="player-count-hint"></p>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section id="tab-schedule" class="tab-content" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <h2>לוח המשחקים</h2>
+            <div class="rules-pill">
+              <span>⏱️ 10 דק'</span>
+              <span class="or">או</span>
+              <span>⚽ 4 שערים</span>
+            </div>
+          </div>
+          <div id="match-groups" class="match-groups"></div>
+          <div id="no-matches" class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p class="empty-title">עדיין אין לוח משחקים</p>
+            <p class="hint">לכו ללשונית "שחקנים" ולחצו על "צרו לוח משחקים"</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STANDINGS -->
+      <section id="tab-standings" class="tab-content" role="tabpanel">
+        <div class="card">
+          <h2>טבלת המייקלי</h2>
+          <div id="winner-banner" class="winner-banner" hidden></div>
+          <div class="table-wrapper">
+            <table id="standings-table" aria-label="טבלת הניצחונות">
+              <thead>
+                <tr>
+                  <th class="col-rank">#</th>
+                  <th class="col-name">שחקן</th>
+                  <th>מש'</th>
+                  <th class="col-wins">נצ'</th>
+                  <th>ת'</th>
+                  <th>הפ'</th>
+                  <th>שערים</th>
+                  <th>הפרש</th>
+                  <th>נק'</th>
+                </tr>
+              </thead>
+              <tbody id="standings-body"></tbody>
+            </table>
+          </div>
+          <p class="hint hint-center">המנצח נקבע לפי <b>הכי הרבה ניצחונות</b>. במקרה של שוויון: הפרש שערים → שערי זכות.</p>
+        </div>
+      </section>
+
+      <!-- HOUSE RULES — always visible -->
+      <section class="house-rules">
+        <div class="rules-tape" aria-hidden="true">חוקי הבית · חוקי הבית · חוקי הבית</div>
+        <h3>📜 חוקי המייקלי</h3>
+        <ul class="rules-list">
+          <li>
+            <span class="rule-num">1</span>
+            <span>⏱️ משחק של <b>10 דקות</b> או <b>4 שערים</b> — מה שמגיע קודם. אין הארכות. אין VAR. אין על מה לדבר.</span>
+          </li>
+          <li>
+            <span class="rule-num">2</span>
+            <span>⚽ <b>כולם נגד כולם.</b> מי שיש לו הכי הרבה ניצחונות בסוף — לוקח מגנום. מי שמפסיד — קונה.</span>
+          </li>
+          <li class="rule-spicy">
+            <span class="rule-num">3</span>
+            <span>🚫 <b>אוזי ולילו — אסור להגיע עם פקקים!</b> זה מיני פיץ', לא ליגת האלופות. גם אם זה "רק בשביל האחיזה" — לא. גם אם "אבא קנה במבצע" — לא.</span>
+          </li>
+          <li class="rule-spicy">
+            <span class="rule-num">4</span>
+            <span>👞 <b>לוטן — תחליף את נעלי העבודה!</b> אנחנו לא בונים פה בית, אנחנו משחקים כדורגל. תוריד את הבטיחותיות, תנעל סניקרס, ותעמיד פנים שאתה ספורטאי. תאדה.</span>
+          </li>
+          <li>
+            <span class="rule-num">5</span>
+            <span>🍦 הזוכה <b>חייב</b> לאכול את המגנום ליד כולם. אסור להתחבא מאחורי הרכב.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <button id="reset-btn" class="btn btn-ghost-danger" type="button">🔄 איפוס מונדיאל</button>
+      <p class="credits">מונדיאל המייקלי · גן יבנה · עשוי באהבה ובהזעה</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
